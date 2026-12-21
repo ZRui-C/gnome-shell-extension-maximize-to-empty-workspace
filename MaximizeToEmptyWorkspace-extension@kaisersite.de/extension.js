@@ -29,7 +29,7 @@ const _windowids_size_change = {};
 // crash GNOME Shell (assert_workspace_empty).
 function isDesktopIconsWindow(w) {
     return !!w.customJS_ding || (w.get_gtk_application_id?.() ?? '').startsWith('com.rastersoft.ding') ||
-        (w.get_wm_class() ?? '').startsWith('com.rastersoft.ding') || (w.get_title() ?? '').includes('@!');
+        (w.get_wm_class() ?? '').startsWith('com.rastersoft.ding') || (w.get_title() ?? '').startsWith('@!');
 }
 
 export default class MaximizeToEmptyWorkspaceExtension extends Extension {
@@ -166,7 +166,7 @@ export default class MaximizeToEmptyWorkspaceExtension extends Extension {
         // With dynamic workspaces GNOME already removes empty workspaces by itself; removing it here too
         // raced with GNOME (and with the desktop icons window) and crashed gnome-shell in
         // meta_workspace_remove -> assert_workspace_empty. So only do it with a fixed number of workspaces.
-        const dynamicWorkspaces = new Gio.Settings({schema_id: 'org.gnome.mutter'}).get_boolean('dynamic-workspaces');
+        const dynamicWorkspaces = this._mutterSettings.get_boolean('dynamic-workspaces');
         if (!dynamicWorkspaces && this._settings.get_boolean('cleanup-empty-workspace')) {
             // Exclude the window we just moved
             const remaining = oldWorkspace.list_windows().filter(
