@@ -6,10 +6,10 @@ Maximize To Empty Workspace is based on [Maximize To Workspace With History](htt
 
 ## Tested on
 
-The changes in this fork (ignore the desktop icons window, let GNOME remove empty dynamic workspaces) were tested in November 2026 on:
+The changes in this fork (ignore the desktop icons window, let GNOME remove empty dynamic workspaces) were tested in November and December 2026 on:
 
 - Zorin OS 18.1 (based on Ubuntu 24.04 "noble"), Linux 7.0.0
-- GNOME Shell 46.0 (mutter 46.2), Wayland session, Acer Aspire laptop
+- GNOME Shell 46.0 (mutter 46.2), Wayland session, laptop
 - Two monitors (laptop screen + external monitor), dynamic workspaces on
 - Desktop icons: Zorin Desktop Icons 50.3.1 (based on DING)
 
